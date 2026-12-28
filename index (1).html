@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small batch cold-processed soap, made by hand.">
+<title>VALORIA: fine handmade soap</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1f3a;--mint:#dfece4;--paper:#f7faf8;--gold:#a57c2c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 Karla,sans-serif;background:var(--paper);color:var(--plum)}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;line-height:1.15}
+header,section,footer{padding:56px max(24px,calc(50% - 500px))}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px max(24px,calc(50% - 500px));background:var(--plum);color:var(--mint)}
+nav a{color:inherit;margin-left:20px}
+header{background:var(--plum);color:var(--mint);display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+header div:first-child{flex:1 1 340px}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-bottom:20px}
+h2{font-size:2.2rem;margin-bottom:32px}
+.bar{display:grid;place-items:center;aspect-ratio:8/5;border-radius:42% / 30%;background:var(--c);color:#3b1f3a;font:600 1.3rem 'Bodoni Moda',serif;text-align:center;box-shadow:inset 0 -12px 20px #0002,inset 0 10px 16px #fff8}
+.bar span{border:2px solid #3b1f3a55;border-radius:50%;padding:14px 26px}
+header .bar{flex:0 1 380px;width:100%;transform:rotate(-7deg);--c:#e9c9d3}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+h3{font-size:1.5rem;margin:20px 0 4px}
+button,.btn{font:700 1rem Karla,sans-serif;background:var(--plum);color:var(--paper);border:1px solid var(--gold);padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#story{background:var(--mint)}
+#story p{max-width:60ch}
+li{margin:6px 0}
+nav{position:sticky;top:0;z-index:2;align-items:center}
+nav strong{font:600 1.4rem 'Bodoni Moda',serif}
+article{display:flex;flex-direction:column;align-items:flex-start}
+article button{margin-top:auto}
+.bar{width:100%}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+dt{font:600 1.3rem 'Bodoni Moda',serif;border-top:1px solid var(--gold);padding-top:16px}
+details{border-bottom:1px solid #a57c2c66;padding:16px 0;max-width:70ch}
+summary{cursor:pointer;font-weight:700}
+footer{background:var(--plum);color:var(--mint)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<nav><strong>VALORIA</strong><div><a href="#shop">Soaps</a><a href="#story">Our craft</a><a href="#faq">Questions</a><a href="#basket">Basket (<span id="count">0</span>)</a></div></nav>
+<header>
+  <div>
+    <h1>Soap worth leaving out for guests</h1>
+    <p>Small batches, cold-processed by hand and cured for six weeks.</p>
+    <a class="btn" href="#shop">Shop the soaps</a>
+  </div>
+  <div class="bar" aria-hidden="true"><span>VALORIA</span></div>
+</header>
+<section id="shop">
+  <h2>The collection</h2>
+  <div class="shop" id="list"></div>
+</section>
+<section id="story">
+  <h2>Our craft</h2>
+  <p>We blend olive, coconut and shea, pour by hand, cut each bar with wire and let it rest until it is hard, mild and long-lasting.</p>
+  <dl style="margin-top:32px">
+    <div><dt>Poured by hand</dt><dd>Each batch is mixed and moulded in small quantities.</dd></div>
+    <div><dt>Cured six weeks</dt><dd>Time makes a harder bar that lasts longer by the sink.</dd></div>
+    <div><dt>Cut with wire</dt><dd>Every bar is sliced one at a time, so no two look quite alike.</dd></div>
+  </dl>
+</section>
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make my soap last?</summary><p>Keep it on a draining dish and let it dry between uses.</p></details>
+  <details><summary>How do I pay?</summary><p>Send your basket by email and we will reply with payment and delivery details.</p></details>
+  <details><summary>Is it safe for sensitive skin?</summary><p>Skin varies. Check the ingredients and try a small patch first.</p></details>
+</section>
+<section id="basket">
+  <h2>Your basket</h2>
+  <ul id="items"><li>Your basket is empty. Add a soap above.</li></ul>
+  <p id="total"></p>
+  <a class="btn" id="order" hidden>Order by email</a>
+  <button id="clear" hidden>Empty basket</button>
+</section>
+<footer><p><strong>VALORIA</strong></p><p><a href="mailto:hello@example.com">hello@example.com</a></p><p>© 2026 VALORIA</p></footer>
+<script>
+const EMAIL = "hello@example.com"; // change to your email
+const soaps = [ // name, price in USD, color, description
+  ["Rose Clay", 12, "#e9b7b9", "Damask rose and pink clay."],
+  ["Lavender Oat", 11, "#cdbfe3", "Calm lavender with ground oats."],
+  ["Honey Amber", 14, "#ecc77e", "Raw honey, amber and shea butter."],
+  ["Sea Salt Sage", 13, "#b9d3c6", "Mineral sea salt and garden sage."],
+  ["Charcoal Cedar", 13, "#b8b4b8", "Activated charcoal with cedarwood."],
+  ["Citrus Bloom", 11, "#f2d38f", "Sweet orange and neroli."]
+];
+const $ = id => document.getElementById(id);
+const basket = {};
+soaps.forEach(([n, p, c, d]) => {
+  const el = document.createElement("article");
+  el.innerHTML = `<div class="bar" style="--c:${c}"><span>${n}</span></div><h3>${n}</h3><p>${d}</p><p>$${p}</p><button>Add to basket</button>`;
+  el.querySelector("button").onclick = () => { basket[n] = (basket[n] || 0) + 1; draw(); };
+  $("list").append(el);
+});
+function draw() {
+  let count = 0, total = 0;
+  const lines = Object.entries(basket).map(([n, q]) => {
+    count += q;
+    total += q * soaps.find(s => s[0] === n)[1];
+    return `${q} × ${n}`;
+  });
+  $("count").textContent = count;
+  $("items").innerHTML = lines.length ? lines.map(l => `<li>${l}</li>`).join("") : "<li>Your basket is empty. Add a soap above.</li>";
+  $("total").textContent = count ? `Total: $${total}` : "";
+  $("order").hidden = $("clear").hidden = !count;
+  $("order").href = `mailto:${EMAIL}?subject=Soap order&body=${encodeURIComponent(lines.join("\n") + "\nTotal: $" + total)}`;
+}
+$("clear").onclick = () => { for (const k in basket) delete basket[k]; draw(); };
+</script>
+</body>
+</html>
